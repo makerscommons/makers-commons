@@ -26,11 +26,11 @@ Those two questions connect a seed tray to a vending shelf. They also give growe
 
 ## Try WellWatch and CisternWatch
 
-**[Download the interactive water demo](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.html)** · [View the HTML source](water-systems.html) · [Water ledger exercise](water-ledger-pilot.md)
+**[Download the interactive water demo (ZIP)](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.zip)** · [View the HTML source](water-systems.html) · [Water ledger exercise](water-ledger-pilot.md)
 
-Save the HTML file and open it in a browser. The demo runs offline with a fictional 30-day record. It controls no equipment and sends no readings.
+Unzip the download and open `water-systems.html` in a browser. No installation is needed. The demo runs offline with a fictional 30-day record. It controls no equipment and sends no readings.
 
-[![CisternWatch tank level and WellWatch drawdown, with a seven-day storage chart and event history](water-systems.png)](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.html)
+[![CisternWatch tank level and WellWatch drawdown, with a seven-day storage chart and event history](water-systems.png)](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.zip)
 
 - Select **Unexplained loss** and open **CisternWatch**. Can you account for the difference between the tank level and the meter readings?
 - Switch to **Rapid cycling** and open **WellWatch**. Compare starts, runtime and recovery with routine operation.
