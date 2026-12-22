@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WellWatch &amp; CisternWatch · Makers Commons</title>
+<style>
+*{box-sizing:border-box}
+:root{--base:#0a0c0f;--nav:#101216;--card:#12151a;--line:#292e36;--faint:#20252d;--fg:#f2f5fa;--muted:#a1acbc;--dim:#8a97aa;--blue:#73cfff;--mint:#67dec1;--amber:#ffbf72;--rail:218px;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:var(--base);color:var(--fg);font:14px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit}
+button,select,a{touch-action:manipulation}a{color:var(--blue);text-underline-offset:3px}button,select,summary{cursor:pointer}
+button,select,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#1b1f26;border-radius:7px;padding:8px 12px;font-size:13px;line-height:1.3;font-weight:500;min-height:34px;white-space:nowrap;text-decoration:none;color:var(--fg);transition:background .14s,border-color .14s}
+button:hover,select:hover,.btn:hover{background:#252b34;border-color:#434a56}button:disabled{cursor:default;opacity:.44}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}main:focus{outline:none}
+.icon{background:transparent;padding:6px;border:0;min-width:32px;color:var(--muted)}svg{display:block;flex-shrink:0}
+.primary{background:#daefff;color:#0b2431;border-color:#cbeaff;font-weight:600}.primary:hover{background:white}
+.skip{position:fixed;top:-70px;z-index:30;background:#11222f;padding:1em;left:12px}.skip:focus{top:8px}
+#side{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--nav);border-right:1px solid var(--line);padding:0 12px 19px;display:flex;flex-direction:column;overflow:auto;z-index:12}
+.brand{display:flex;gap:10px;align-items:center;min-height:64px;padding:0 6px;font-weight:650;font-size:15.5px;letter-spacing:-.03em;white-space:nowrap}.brand svg{width:26px}
+.micro,nav label{display:block;font:500 10.5px/1.6 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--dim)}
+nav label{margin:26px 12px 8px}nav button{width:100%;justify-content:flex-start;gap:11px;text-align:left;border:1px solid transparent;background:transparent;color:#b0bac8;font-weight:480;padding:10px 11px;font-size:14px;min-height:39px;margin:1px 0}
+nav button:hover{border-color:transparent;background:#191e24}nav button[aria-current]{color:white;background:#22272f;border-color:#2b323a}
+nav button[aria-current] svg{color:var(--blue)}.spacer{flex:1}
+.sidefoot{border-top:1px solid var(--line);margin:42px 8px 0;padding-top:19px;font-size:12px}
+.sidefoot p{color:var(--dim);margin:9px 0 14px}.sidefoot a{color:var(--muted);text-decoration:none}.sidefoot a:hover{color:white}
+.app{margin-left:var(--rail)}header,.bar,.crumb,.hrow,.row,.actions,.cardhead,.keyrow,footer{display:flex;align-items:center}
+header{justify-content:space-between;min-height:60px;padding:8px clamp(18px,3.1vw,56px);border-bottom:1px solid var(--faint);background:var(--base)}
+.crumb,.bar,.row,.actions{gap:10px}.crumb{font-size:13px;color:var(--dim)}.crumb strong{color:#d5dde6;font-weight:510}.slash{opacity:.6}
+.demo,.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}.demo{margin-right:7px}
+.demo i,.badge i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;box-shadow:0 0 9px #50bfff72}
+.badge{color:var(--mint);font-size:11.6px;letter-spacing:.01em;font-weight:530}.badge i{background:currentColor;box-shadow:0 0 7px #67dec146}
+.warn{color:var(--amber)!important}.badge.warn i{box-shadow:none}.positive{color:var(--mint)}.blue{color:var(--blue)}
+.menu{display:none}.seg{display:inline-flex;gap:2px;border:1px solid var(--line);background:#0d1014;border-radius:8px;padding:3px}
+.seg button{background:none;min-height:25px;padding:5px 10px;line-height:1.15;color:var(--muted);font-weight:530;font-size:12px;border:0;border-radius:5px}
+.seg button:hover{color:white}.seg button.on{color:white;background:#282e37;box-shadow:inset 0 0 0 1px #ffffff0e,0 1px 3px #0006}
+main,footer{max-width:1500px;margin:auto;padding-inline:clamp(18px,3.1vw,56px)}main{padding-top:31px;min-height:78vh}
+.hrow,footer,.cardhead,.keyrow{justify-content:space-between;gap:10px}.hrow{margin-bottom:24px;flex-wrap:wrap}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(28px,2.4vw,37px);font-weight:570;line-height:1.2;letter-spacing:-.046em}
+h2{font-size:16px;font-weight:565;letter-spacing:-.022em;line-height:1.35}h3{font-size:14px;font-weight:580}
+.subtitle,.muted,.caption,small{color:var(--muted)}.subtitle{margin-top:7px;font-size:13.5px}
+.caption,small{font-size:12px;line-height:1.5}.actions{flex-wrap:wrap;gap:9px}.actions select{max-width:100%}
+select,select:hover{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 49%,#a6b4c6 51%),linear-gradient(135deg,#a6b4c6 49%,transparent 51%);background-size:5px 5px;background-repeat:no-repeat;background-position:calc(100% - 14px) center,calc(100% - 9px) center;padding:8px 31px 8px 12px;min-height:35px}select option{background:#171b21;color:white}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:minmax(0,1.82fr) minmax(300px,1fr)}.single{grid-template-columns:1fr}
+.panel,.hero{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 7px #00000010}
+.block{padding:21px 23px}.mt{margin-top:16px}.mb{margin-bottom:16px}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 55%,#12334a70,transparent 66%),linear-gradient(120deg,#131920,#111820 56%,#101923);border-color:#293946}
+.hero.well{background:radial-gradient(ellipse at 76% 43%,#143d4270,transparent 68%),linear-gradient(120deg,#131a21,#111b20 56%,#101a1f);border-color:#293c40}
+.hero .top{padding:18px 21px 0;display:flex;justify-content:space-between;align-items:center;gap:7px;position:relative;z-index:1}
+.instrument{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:590;letter-spacing:-.03em}
+.glyph{width:31px;height:31px;display:grid;place-items:center;background:#163248;color:var(--blue);border:1px solid #234b65;border-radius:9px}
+.well .glyph,.glyph.mint{background:#14312f;color:var(--mint);border-color:#225149}.glyph.amber{background:#342a20;color:var(--amber);border-color:#574434}
+.info{position:relative;padding:0 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(196px,16vw,251px)}
+.device{position:absolute;right:0;top:50%;transform:translateY(-50%);width:52%;max-height:118%;z-index:-1;pointer-events:none}
+.hero .label{color:#bfccdb;font-size:13px}.big{font-size:clamp(35px,3.65vw,60px);font-weight:510;letter-spacing:-.062em;line-height:1.16;margin:5px 0 7px;font-feature-settings:"tnum"}
+.big em,.metric em{font-size:.45em;letter-spacing:-.025em;font-weight:400;color:#9dafbf;font-style:normal;margin-left:7px}
+.gauge{width:44%;height:5px;background:#2b3d4a;position:relative;border-radius:10px;overflow:hidden;margin:8px 0 10px}
+.gauge span{height:100%;display:block;background:linear-gradient(90deg,#249ddb,#7cd8ff);border-radius:10px}.well .gauge span{background:linear-gradient(90deg,#287e7e,#7ce4ce)}
+.gauge i{position:absolute;top:0;bottom:0;width:2px;background:#f5ce96}
+.info small{font-size:12.5px;max-width:52%;color:#bcc7d5}
+.keyrow{align-items:stretch;border-top:1px solid #a6cdeb22;background:#0c101755;padding:15px 20px;gap:10px}
+.keyrow>div{min-width:0}.keyrow b{font-size:16px;font-weight:550;display:block;margin-top:3px;letter-spacing:-.02em}.keyrow small{white-space:nowrap}
+.keyrow button{align-self:center;border-radius:50%;background:#ffffff08;border-color:#ffffff1f;color:#d4e5f1;min-height:31px;min-width:31px}
+.keyrow button:hover{background:#273443}.cardhead{padding:18px 21px;flex-wrap:wrap}.cardhead .caption{margin-top:4px}
+.link{padding:1px 0;color:var(--blue);font-size:12px;border:0;background:none;min-height:22px;gap:4px}.link:hover{background:none;color:#fff}
+.trace{padding:0 20px 17px}.plot{position:relative;cursor:crosshair;touch-action:pan-y;outline-offset:0;padding-bottom:3px}
+.plot svg{width:100%;height:216px;overflow:visible}.axis{display:flex;justify-content:space-between;margin:0 5px 0 49px;color:var(--dim);font:10.5px var(--mono)}
+.plotKey{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px;flex-wrap:wrap;margin:0 0 10px}
+.plotKey b{color:var(--fg);font-weight:550}.plotKey span{display:inline-flex;gap:6px;align-items:center}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.tip{position:absolute;box-shadow:0 6px 20px #0007;z-index:3;border:1px solid #415368;border-radius:7px;background:#19212b;padding:7px 11px;pointer-events:none;font-size:12px;line-height:1.65;white-space:nowrap;top:16px}
+.chartFoot{font-size:12px;margin-top:17px;color:var(--muted);display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap}
+.events .cardhead{padding:21px 20px 13px}.entry{display:flex;gap:11px;padding:14px 0;align-items:flex-start;border-top:1px solid var(--faint)}.feed{padding:0 20px 7px}.feed .entry:first-child{border-top:none}
+.entry .glyph{width:29px;height:29px;flex-shrink:0;margin-top:2px}.entry strong{font-size:13px;font-weight:540}.entry small{display:block;margin-top:3px;font:11px/1.4 var(--mono);color:#98a7b8}.entry p{margin-top:5px;font-size:13px;line-height:1.6;color:var(--muted)}
+.alert{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;padding:14px 17px;border-radius:10px;font-size:13px;background:#30251b;color:#f6cf9d;border:1px solid #62472d}
+.alert svg{margin-top:2px}.alert b{font-weight:640}.alert span{color:#d3beaa}.alert .link{color:#ffd69d;margin-left:auto}
+.field{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.field>span{color:var(--muted)}.field b{font-weight:530;text-align:right}.block h2{margin-bottom:12px}.block p{color:#aebac8;font-size:13.5px;line-height:1.65;margin:12px 0 0}.block p strong{color:#e1eaf2}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:13px 17px;text-align:right;border-top:1px solid var(--line)}th{text-transform:uppercase;letter-spacing:.055em;font:500 11px var(--mono);color:var(--muted);background:#0d101566}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#ffffff04}.scroll{overflow-x:auto}
+.metric{font-size:32px;font-weight:520;letter-spacing:-.045em;margin:8px 0}.cardfoot{padding:15px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--faint)}
+.slider{display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;font-size:13px;margin:17px 0 3px}input[type=range]{width:100%;min-width:40px;accent-color:var(--blue)}
+.output{font:13px var(--mono);color:var(--blue)}.code{font:12px/1.7 var(--mono);padding:13px 15px;background:#0b1117;color:#99d6f6;border-radius:8px;overflow-wrap:anywhere;margin-top:16px}
+.cardhead .row{flex-wrap:wrap}.deck{display:flex;flex-direction:column;gap:16px}
+#notice{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:10px 16px;opacity:0;border-radius:8px;background:#d7f5ff;color:#132735;box-shadow:0 4px 15px #0008;transition:.2s;pointer-events:none;z-index:22}
+#notice.show{opacity:1;transform:translate(-50%,0)}details{padding:17px 20px;border-bottom:1px solid var(--line)}summary{font-weight:550;font-size:15px}details p{max-width:82ch;color:#bdc8d4;line-height:1.65;margin:12px 0}details:last-child{border:none}
+footer{padding-top:20px;padding-bottom:26px;color:var(--dim);font-size:11.5px;flex-wrap:wrap}.flow{animation:up 2s linear infinite}@keyframes up{to{stroke-dashoffset:-48}}
+@media(max-width:1200px){:root{--rail:196px}.brand{font-size:14px}.hero .top,.info,.keyrow{padding-inline:16px}.keyrow b{font-size:15px}.keyrow{gap:6px}.keyrow small{font-size:11px}.instrument{font-size:15.5px}.lower{grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr)}.actions{gap:6px}}
+@media(max-width:1040px){:root{--rail:0px}.menu{display:inline-flex}.brand{font-size:16px}#side{width:230px;visibility:hidden;transform:translateX(-100%)}body.open #side{visibility:visible;transform:none}body.open #shade{position:fixed;inset:0;background:#0009;z-index:11}.info{min-height:205px}.big{font-size:40px}.device{width:54%}header{padding-left:14px}}
+@media(max-width:785px){.lower,.grid{grid-template-columns:1fr}.info{min-height:212px}.hero .top,.info,.keyrow{padding-inline:20px}.device{max-width:285px}.big{font-size:46px}.keyrow b{font-size:16px}.keyrow small{font-size:12px}.instrument{font-size:17px}.hrow{gap:16px;margin-bottom:16px}.root{display:none}.actions select{font-size:13px}.crumb{gap:3px}main{padding-top:22px}.bar{gap:6px}.plot svg{height:190px}.feed .entry{padding:12px 0}}
+@media(max-width:510px){.grid{gap:12px}.mt{margin-top:12px}header{min-height:53px;padding:8px 11px 8px 9px}.bar .icon{display:none}.bar .demo{font-size:10.5px;margin:0 4px 0 0}.crumb{font-size:12px}.seg button{padding:5px 8px;font-size:11.5px}.hero .top,.info,.keyrow,.cardhead,.events .cardhead,.block{padding-inline:15px}.block{padding-block:16px}main,footer{padding-inline:13px}.big{font-size:clamp(33px,9.8vw,43px)}.instrument{font-size:16px}.keyrow small{font-size:10.8px}.keyrow b{font-size:14px}.info{min-height:182px}.info small{font-size:11.6px}.gauge{width:43%}.keyrow{gap:4px}.device{right:-7px}.alert{display:grid;grid-template-columns:18px 1fr;gap:6px}.alert .link{grid-column:2;margin:2px auto 0 0}.alert span{display:block}.trace{padding-inline:14px}.axis{font-size:10px}.panel,.hero{border-radius:12px}.plotKey{gap:10px}.subtitle{font-size:12.5px}.hrow .actions{width:100%}.hrow .actions select{flex:1;min-width:0}.demo i{width:5px;height:5px}#notice{width:90%;text-align:center}.badge{font-size:11px}.entry p{font-size:12.5px}}
+@media(max-width:375px){.instrument{font-size:14px;gap:6px}.glyph{width:25px;height:25px}.keyrow .icon{min-width:25px;min-height:25px;padding:3px}.demo{max-width:64px;white-space:normal;line-height:1.1}.info{min-height:165px}.info small{font-size:11px}.keyrow b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{#side,header,.actions,button,select,.seg,footer{display:none!important}.app{margin:0}body{color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.hero{break-inside:avoid}main{padding:0}.grid{grid-template-columns:1fr 1fr}table{font-size:10px}th,td{padding:8px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to instruments</a>
+<div id="shade" data-action="close"></div>
+<aside id="side">
+  <div class="brand"><svg width="31" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 11L16 3l14 8-14 8z" fill="#a8ecff"/><path d="m2 16 14 8 14-8M2 22l14 8 14-8" stroke="#4fbadf" stroke-width="3.3" stroke-linejoin="round"/></svg><span>Makers Commons</span></div>
+  <nav id="links" aria-label="Workspace"></nav>
+  <div class="spacer"></div>
+  <div class="sidefoot"><div class="micro">Research preview</div><p>All readings are simulated. No equipment is connected.</p><a id="github" target="_blank" rel="noopener noreferrer" href="https://github.com/makerscommons/makers-commons">Project on GitHub ↗</a></div>
+</aside>
+<div class="app">
+<header><div class="crumb"><button class="icon menu" data-action="menu" aria-label="Toggle navigation" aria-controls="side" aria-expanded="false" id="menu"></button><span class="root">Water systems</span><span class="root slash">/</span><strong id="crumb"></strong></div>
+<div class="bar"><span class="demo"><i></i> Simulated data</span><div id="units" class="seg" aria-label="Measurement units"></div><button class="icon" aria-label="Open field guide" title="Field guide" data-go="guide" id="help"></button></div></header>
+<main tabindex="-1" id="workspace"></main>
+<footer><span>Makers Commons &nbsp; / &nbsp; Water systems</span><span>Offline demo &nbsp; · &nbsp; US gallons or metric</span></footer>
+</div>
+<div id="notice" role="status"></div>
+<noscript>This self-contained demo needs JavaScript. Save the HTML file and open it in a browser with scripting enabled.</noscript>
+<script>
+'use strict';
+// Synthetic hourly intervals. Sample 0 is the opening observation.
+const capacity=2400, intake=132, end=720;
+const modes={steady:'Routine operation',loss:'Unexplained loss',low:'Missed delivery',gap:'Radio outage',cycling:'Rapid cycling'};
+let mode='steady',metric=false,view='overview',range=168,curve='tank',filter='all',reserve=10,dispatch='urgency';
+const sum=a=>a.reduce((p,c)=>p+c,0);
+const median=a=>{const s=[...a].sort((x,y)=>x-y);let n=s.length;return n?(s[n>>1]+s[(n-1)>>1])/2:null};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const pad=n=>String(n).padStart(2,'0');
+const round=(n,k=1)=>Number(n.toFixed(k));
+const day=i=>Math.ceil(i/24),hour=i=>(i+23)%24;
+const stamp=i=>i===0?'Opening':`Day ${pad(day(i))} · ${pad(hour(i))}:00`;
+const fmt=(v,k=0)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const unit=kind=>({vol:metric?'L':'gal',depth:metric?'m':'ft',rate:metric?'L/min':'gpm',temp:metric?'°C':'°F'})[kind];
+const base=(x,k)=>x==null?null:!metric?x:k==='depth'?x*0.3048:k==='temp'?(x-32)/1.8:x*3.785411784;
+const q=(x,k='vol',digits=k==='vol'?0:1)=>x==null?'—':fmt(base(x,k),digits)+' '+unit(k);
+const howMany=n=>n==null?'—':fmt(n,1)+' days';
+function model(scenario){
+ const a=[{i:0,vol:1850,depth:68.5,rest:68.5,pump:false,run:0,rate:0,total:0,add:0,use:0,diff:0,temp:49,starts:0}];
+ const use=[1,1,1,2,1,3,6,10,7,5,6,5,4,3,2,3,5,6,7,9,8,6,3,2];
+ const fills={7:900,16:980,24:1030};
+ for(let i=1;i<=end;i++){
+   const h=hour(i),d=day(i),p=a[i-1];
+   const draw=use[h]+((i*43+d)%17===0?2:0);
+   const add=h===14&&!(scenario==='low'&&d===24)?fills[d]||0:0;
+   const diff=scenario==='loss'&&i>end-5?-45:0;
+   const vol=p.vol+add-draw+diff;
+   const fast=scenario==='cycling'&&i>end-3;
+   const pump=fast||(h>=5&&h<8)||(h>=16&&h<19)||h>=22;
+   const starts=fast?8:(pump&&!p.pump?1:0);
+   const run=pump?(fast?16:60):0;
+   const rate=pump?round(8.6+0.4*Math.sin(i/6)+0.15*Math.cos(i/3)):0;
+   const rest=round(69+1.4*Math.sin(i/52)+d*.055);
+   const dep=fast?6.4:pump?(p.pump?18.6+Math.sin(i/3):13.8+Math.sin(i/3)):Math.max(0,(p.depth-p.rest)*.42-.45);
+   a.push({i,vol,depth:round(rest+dep),rest,pump,rate,run,total:Math.round(p.total+rate*run),starts,add,use:draw,diff,temp:round(49+6*Math.sin((h-9)*Math.PI/12)+1.2*Math.sin(i/40))});
+ }
+ return a;
+}
+function snapshot(scenario){
+ const all=model(scenario),last=scenario==='gap'?end-5:end,r=all[last],a=all.slice(0,last+1);
+ const filled=a.filter(x=>x.add>0&&x.vol-a[x.i-1].vol>capacity*.04&&x.i+3<=last);
+ const active=a.slice(-24),after=filled.at(-1)?.i||0;
+ const rates=[];
+ for(let t=last;t>=24&&rates.length<14;t-=24){
+   const window=a.slice(t-23,t+1);
+   if(!window.some(x=>x.add))rates.push(a[t-24].vol-a[t].vol);
+ }
+ const typical=rates.length?round((median(rates)+median(rates.slice(0,7)))/2):null;
+ const reserveVol=capacity*reserve/100;
+ const forecast=typical>0&&last===end&&scenario!=='loss'?Math.max(0,(r.vol-reserveVol)/typical):null;
+ const residual=r.vol-a[last-24].vol-sum(active.map(x=>x.add-x.use));
+ const moved=r.total-a[last-24].total;
+ const drawdown=round(r.depth-r.rest),specific=r.pump&&drawdown>0?r.rate/drawdown:null;
+ const level=r.vol*100/capacity;
+ const state=level<=reserve?'Urgent':level<=reserve+10?'Attention':level<=reserve+20?'Advisory':'Normal';
+ return {a,last,r,filled,active,typical,reserveVol,forecast,residual,moved,drawdown,specific,level,state,confidence:last-after>=168?'Standard':'Low',starts:sum(active.map(x=>x.starts)),run:sum(active.map(x=>x.run)),stale:last<end};
+}
+let S=snapshot(mode);
+function readings(){
+ let rows=[];
+ for(const x of S.a.slice(1)){
+   if(S.filled.includes(x))rows.push([x.i,'tank','Delivery matched',q(x.add)+' on the inlet register. Net level gain '+q(x.add-x.use)+' after use. Three later observations are available.','delivery']);
+   if(x.starts) rows.push([x.i,'well',x.starts>1?'Short cycles detected':'Pump started',x.starts>1?x.starts+' starts and '+x.run+' min of runtime this hour. Compare the pump log with demand.':q(x.rate,'rate')+' during operation. Depth reached '+q(x.depth,'depth')+'.',x.starts>1?'warn':'pump']);
+   if(!x.pump&&S.a[x.i-1].pump) rows.push([x.i,'well','Recovery began','Flow stopped. Water depth measured '+q(x.depth,'depth')+' at the end of the interval.','off']);
+   if(x.diff)rows.push([x.i,'tank','Unexplained drop',q(-x.diff)+' beyond the outlet reading. Check the measurement and look for unmetered use.','warn']);
+   if(x.vol<=S.reserveVol&&S.a[x.i-1].vol>S.reserveVol)rows.push([x.i,'tank','Reserve reached','The level crossed the '+reserve+'% reserve mark.','warn']);
+ }
+ if(mode==='low')rows.push([23*24+15,'tank','Scheduled fill missed','No matching inlet increase. Compare the delivery ticket with the tank record.','warn']);
+ if(S.stale)rows.push([S.last+1,'system','Radio link interrupted','Five hourly samples pending. Latest confirmed readings are shown.','warn']);
+ else rows.push([end,'system','Readings received','Both instruments reported. No missing hours in this scenario.','signal']);
+ return rows.sort((a,b)=>b[0]-a[0]);
+}
+
+// Original sectional illustrations. Coordinates use a drawing grid, never a site map.
+function illustration(isTank){
+ const mark=isTank?'c':'w';
+ const gradient=(id,colors,vert=false)=>`<linearGradient id="${mark+id}" x1="0" y1="0" x2="${vert?0:1}" y2="${vert?1:0}">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const metal=gradient('pipe',['#253c50','#6488a1','#b7dae9','#546b7c','#132837']);
+ const blue=gradient('water',['#0081ce','#0eb9eb','#1184cf','#0c5092','#09385f']);
+ const glass=gradient('case',['#1b3e54','#385268','#203f53','#0e2535','#0f1b25']);
+ const light=gradient('light',['#b1f5ff','#43d4ff','#1294d6'],true);
+ const z=`<svg viewBox="0 0 280 245" aria-hidden="true" class="device"><defs>${metal+blue+glass+light}
+ <pattern id="${mark}grid" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L30 16M0 16L30 0" stroke="#5299bd" stroke-width=".55" opacity=".38"/></pattern>
+ <radialGradient id="${mark}aura"><stop stop-color="#1e729c" stop-opacity=".34"/><stop offset="1" stop-color="#147dbc" stop-opacity="0"/></radialGradient>
+ </defs><ellipse cx="143" cy="127" rx="140" ry="125" fill="url(#${mark}aura)"/>
+ <ellipse cx="142" cy="199" rx="129" ry="44" fill="url(#${mark}grid)" opacity=".55"/>`;
+ const ticks=(x,y,h,n)=>Array.from({length:n+1},(_,i)=>`<path d="M${x} ${y+i*h/n}h${i%5===0?11:5}" stroke="#93b6cb" opacity="${i%5===0?.8:.52}" stroke-width="1"/>`).join('');
+ if(isTank){
+ const height=131*S.level/100,wl=200-height;
+ return z+`<ellipse cx="142" cy="208" rx="86" ry="26" fill="#081522" stroke="#32627e"/><ellipse cx="142" cy="206" rx="78" ry="21" fill="#081824" stroke="#517d90"/>
+ <path d="M73 64v136a69 20 0 0 0 138 0V64" fill="url(#ccase)" stroke="#95c8dc" stroke-width="1.2"/>
+ <path d="M75 ${wl}V200a67 18.5 0 0 0 134 0V${wl}" fill="url(#cwater)" opacity=".9"/>
+ <g stroke="#66ceff" stroke-width=".7" fill="none" opacity=".37">${Array.from({length:12},(_,i)=>`<path d="M76 ${200-i*height/12}a66 18 0 0 0 132 0"/>`).join('')}</g>
+ <ellipse cx="142" cy="${wl}" rx="66.8" ry="18" fill="url(#clight)" stroke="#c0faff" stroke-width="1.2"/>
+ <ellipse cx="142" cy="${wl}" rx="50" ry="13" fill="none" stroke="#dbffff" opacity=".58"/>
+ <ellipse cx="142" cy="${wl}" rx="26" ry="7" fill="none" stroke="white" opacity=".78"/>
+ <path d="M142 62V${wl}" fill="none" stroke="#aaf4ff" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="142" cy="${wl}" r="3" fill="white"/>
+ <g stroke="#87cfed" stroke-width=".9" fill="none">${[78,90,180,193].map(h=>`<path d="M73 ${h}a69 19 0 0 0 138 0" opacity=".61"/><path d="M73 ${h-3}a69 19 0 0 0 138 0" opacity=".33"/>`).join('')}</g>
+ <path d="M83 77V207M89 81V211M193 78v135" stroke="#d4f6ff" opacity=".16" stroke-width="2"/>
+ <path d="M73 63Q75 44 125 37H157Q209 44 211 63a69 19 0 0 1-138 0" fill="url(#ccase)" stroke="#7099ae"/>
+ <ellipse cx="142" cy="63" rx="69" ry="19" stroke="#a5c9dc" stroke-width=".9" fill="none"/>
+ ${[-58,-39,-17,15,38,57].map(i=>`<path d="M${142+i*.37} 41 L${142+i} ${81-i*i*.00235}" stroke="#78a7c0" stroke-width="1.1" opacity=".62"/>`).join('')}
+ <path d="M113 33v11a29 8 0 0 0 58 0V33" fill="url(#cpipe)" stroke="#b0d8e9"/><ellipse cx="142" cy="33" rx="29" ry="8" fill="#34556a" stroke="#afcdd8"/>
+ <path d="M131 24v9q11 6 22 0v-9" fill="#1b303d" stroke="#8cacbd"/><ellipse cx="142" cy="24" rx="11" ry="3.4" fill="#7fabbc" stroke="#abdcf0"/>
+ <path d="M138 29h8" stroke="#63f7d5" stroke-width="2"/>
+ <path d="M153 27l25-9h20M213 ${wl}h30" fill="none" stroke="#6895ae" stroke-width="1"/>
+ <circle cx="198" cy="18" r="2" fill="#a1dcf3"/><circle cx="243" cy="${wl}" r="2" fill="#9cecff"/>
+ ${ticks(222,68,131,20)}
+ <path d="M75 187h-18v18h-18" fill="none" stroke="#132535" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M75 187h-18v18h-18" fill="none" stroke="#7b9aaf" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M75 185h-19v18H39" fill="none" stroke="#cbe4e9" stroke-width="1.1"/>
+ <path d="M68 184v7M48 199v12M40 199v12" stroke="#30546b" stroke-width="3"/>
+ <path d="M43 ${wl+3}h24" stroke="#6bdffe" stroke-width="1.2"/>
+ <text x="40" y="${wl+6}" text-anchor="end" fill="#98e8ff" font-family="monospace" font-size="10">${fmt(S.level,1)}%</text></svg>`
+ }
+ const wy=63+S.r.depth*1.02,py=63+intake*1.02;
+ return z+`<defs>
+ <clipPath id="soil"><path d="M48 64l93 26 90-26v136l-90 31-93-31z"/></clipPath>
+ <pattern id="sediment" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M2 3h3m2 4h2" stroke="#9ab9c9" stroke-opacity=".28"/></pattern>
+ </defs>
+ <path d="M48 64l93-27 90 27-90 29z" fill="#335364" stroke="#7895a6"/>
+ <path d="M48 64l93-27 90 27-90 29z" fill="url(#wgrid)"/>
+ <g clip-path="url(#soil)">
+ <path d="M44 60H234V233H44Z" fill="#193547"/>
+ <path d="M43 60H240V94Q188 107 153 114T43 94Z" fill="#365669"/>
+ <path d="M43 83Q108 99 136 117T241 92V118Q170 150 141 143T43 109Z" fill="#284858"/>
+ <path d="M43 154Q78 135 122 157T239 134V215H43Z" fill="#154e6c"/>
+ <path d="M43 155Q78 136 122 158T239 135L240 176Q176 208 135 185T43 176Z" fill="#1b83ab" opacity=".65"/>
+ <path d="M139 60H43V235H139Z" fill="url(#sediment)"/>
+ <path d="M141 60H235V235H141Z" fill="#001223" opacity=".28"/>
+ <g fill="none" stroke-width=".85">
+ ${[0,5,7,25,31,42,65,72,77,84,100,118,131].map((y,i)=>`<path d="M44 ${72+y}Q97 ${77+y+(i%4)*3} 132 ${100+y}T234 ${74+y}" stroke="${i>5&&i<10?'#46cef3':'#6e8fa1'}" opacity=".58"/>`).join('')}
+ </g></g>
+ <path d="M48 64l93 26 90-26v136l-90 31-93-31z" fill="none" stroke="#6789a0"/>
+ <path d="M125 62v146q16 9 32 0V62" fill="#0c1e2b" stroke="#aecee0" stroke-width="1.6"/>
+ <path d="M127 ${wy}v60h28v-60" fill="url(#wwater)"/>
+ <path d="M127 ${wy}q14 5 28 0" fill="none" stroke="#94f4ff" stroke-width="2"/>
+ <path d="M131 63v143M153 62v144" stroke="#5498b6" stroke-width="2"/>
+ <path d="M142 ${py}V32Q142 25 149 25H205" fill="none" stroke="#0b2433" stroke-width="12"/>
+ <path d="M142 ${py}V32Q142 25 149 25H205" fill="none" stroke="#7598ab" stroke-width="7"/>
+ <path d="M142 ${py}V32Q142 25 149 25H205" fill="none" stroke="#5fe1ff" stroke-dasharray="7 5" stroke-width="2.2" class="${S.stale||!S.r.pump?'':'flow'}"/>
+ <path d="M120 53v12a22 6 0 0 0 44 0V53" fill="url(#wpipe)" stroke="#b0d8e9"/>
+ <ellipse cx="142" cy="53" rx="22" ry="6" stroke="#a8cee3" fill="#416376"/>
+ <path d="M136 51v-9h12v9" fill="url(#wpipe)" stroke="#bddded"/>
+ <rect x="168" y="18" width="14" height="14" rx="3" fill="#254a61" stroke="#9acedb"/><circle cx="175" cy="25" r="3" fill="#73ead0"/>
+ <path d="M201 18v14m5-14v14" stroke="#8daabd" stroke-width="3"/>
+ <rect x="135" y="${py-11}" width="14" height="22" rx="3" fill="url(#wpipe)" stroke="#9fd4ed"/>
+ <path d="M135 ${py}h14m-14 4h14" stroke="#b3faed" stroke-width="1.6"/>
+ <path d="M62 ${wy}H197M62 ${63+S.r.rest*1.02}H197" stroke="#b8e3fd" stroke-dasharray="3 3" opacity=".8"/>
+ <path d="M83 ${wy}V${63+S.r.rest*1.02}m-5 0h10M78 ${wy}h10" stroke="#bff8ff" fill="none"/>
+ <circle cx="159" cy="${wy}" r="3" fill="#a0f3ff"/>
+ ${ticks(236,64,136,20)}
+ </svg>`
+}
+
+const $=s=>document.querySelector(s);
+const names={overview:'Overview',tank:'CisternWatch',well:'WellWatch',log:'Activity log',dispatch:'Delivery queue',report:'Reports',lab:'Bench lab',guide:'Field guide'};
+const paths={
+ overview:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ tank:'M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 13a8 3 0 0 0 16 0',
+ well:'M2 7h20M8 7v14h8V7M12 17V4q0-1 1-1h6M3 11h2m14 0h2M3 15h2m14 0h2M3 19h2m14 0h2',
+ log:'M2 12h5l3-8 4 16 3-8h5',report:'M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h5',
+ lab:'M8 3h8m-6 0v7L4 20q0 1 1 1h14q1 0 1-1L14 10V3M8 14h8',
+ guide:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ dispatch:'M2 16V6h12v10H8m6-7h4l4 4v3h-2m-6 0h2M4 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',arrow:'M5 12h14m-6-6 6 6-6 6',
+ warn:'M12 3 2 20h20ZM12 9v4m0 3v.5',signal:'M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20h.01',
+ pump:'M12 3C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-12ZM9 15q0 2 2 3',
+ off:'M5 7v10m5-7v7m5-4v4m5-2v2',menu:'M3 6h18M3 12h18M3 18h18',
+ help:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 4 2.8q-1 .2-1 2M12 17h.01',
+ reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',play:'M7 4v16l13-8Z',check:'M5 12l5 5 9-10'
+};
+const icon=(name,size=17)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="${paths[name]||paths.log}"/></svg>`;
+const glyph=(name,tone='')=>`<span class="glyph ${tone}">${icon(name,17)}</span>`;
+const badge=(txt,caution=false)=>`<span class="badge ${caution?'warn':''}"><i></i>${txt}</span>`;
+const btn=(label,act,symbol='',cls='')=>`<button class="${cls}" data-action="${act}">${symbol?icon(symbol,15):''}${label}</button>`;
+const link=(label,dest)=>`<button class="link" data-go="${dest}">${label}${icon('arrow',14)}</button>`;
+const seg=(key,choices,selected)=>Object.entries(choices).map(([v,t])=>`<button data-set="${key}" data-v="${v}" aria-pressed="${String(selected)===v}" class="${String(selected)===v?'on':''}">${t}</button>`).join('');
+const options=(obj,value)=>Object.entries(obj).map(([k,v])=>`<option value="${k}" ${value===k?'selected':''}>${v}</option>`).join('');
+const field=(a,b)=>`<div class="field"><span>${a}</span><b>${b}</b></div>`;
+const box=(t,body,cls='')=>`<section class="panel block ${cls}"><h2>${t}</h2>${body}</section>`;
+const table=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const scene=()=>`<select aria-label="Simulation scenario" title="Change simulation scenario" id="mode">${options(modes,mode)}</select>`;
+const head=(title,description,buttons='')=>`<div class="hrow"><div><h1>${title}</h1><p class="subtitle">${description}</p></div><div class="actions">${buttons}</div></div>`;
+const advice=()=>{const mess={
+ loss:['Unexplained loss',q(-S.residual)+' unaccounted for over five hours. Check the meter record before inferring a leak.','tank'],
+ low:['Delivery missed','The scheduled refill has no matching inlet reading. Review the reserve and delivery queue.','dispatch'],
+ gap:['Five readings pending','Showing the last confirmed values from '+stamp(S.last)+'. Try replaying an outage in the bench lab.','lab'],
+ cycling:['Frequent pump starts',S.starts+' starts in 24 hours. Inspect the pattern against the modeled demand.','well']};
+ const a=mess[mode];return !a?'':`<div class="alert">${icon('warn')}<div><b>${a[0]} &nbsp;</b> <span>${a[1]}</span></div>${view!==a[2]?link('Review',a[2]):''}</div>`};
+function hero(tank){
+ const {r,stale}=S,dest=tank?'tank':'well';
+ const status=stale?'Last known':tank?(mode==='loss'?'Review loss':S.state):(mode==='cycling'?'Frequent starts':r.pump?'Pumping':'Resting');
+ const flag=!['Normal','Pumping','Resting'].includes(status);
+ const metrics=tank?[['Daily use',q(S.typical,'vol',1)],['To reserve',howMany(S.forecast)+(S.forecast!=null&&S.confidence==='Low'?'*':'')],['Reserve',reserve+'%']]:[['Flow rate',q(r.rate,'rate')],['Drawdown',q(S.drawdown,'depth')],['Runtime · 24h',round(S.run/60,1)+' h']];
+ const fill=tank?S.level:100*(intake-r.depth)/intake;
+ return `<section class="hero ${dest}"><div class="top"><div class="instrument">${glyph(dest)}${names[dest]}</div>${badge(status,flag)}</div>
+ <div class="info">${illustration(tank)}
+ <span class="label">${tank?'Stored water':'Depth to water'}</span>
+ <div class="big">${tank?fmt(base(r.vol,'vol')):fmt(base(r.depth,'depth'),1)}<em>${unit(tank?'vol':'depth')}</em></div>
+ <div class="gauge" aria-hidden="true"><span style="width:${fill}%"></span>${tank?`<i style="left:${reserve}%"></i>`:''}</div>
+ <small>${tank?fmt(S.level,1)+'% of '+q(capacity):q(intake-r.depth,'depth')+' above intake'}</small></div>
+ <div class="keyrow">${metrics.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}${view==='overview'?`<button data-go="${dest}" class="icon" title="Open ${names[dest]}" aria-label="Open ${names[dest]}">${icon('arrow')}</button>`:''}</div></section>`
+}
+function lineChart(kind){
+ const title=kind==='tank'?'Stored water':kind==='well'?'Water depth':'Well output';
+ return `<section class="panel"><div class="cardhead">
+ ${view==='overview'?`<select aria-label="Chart measurement" id="curve">${options({tank:'Stored water',well:'Water depth',flow:'Well output'},kind)}</select>`:`<h2>${title}</h2>`}
+ <div class="seg" aria-label="Time window">${seg('range',{'24h':'24h','7d':'7d','30d':'30d'},range===24?'24h':range===168?'7d':'30d')}</div></div>
+ <div class="trace"><div class="plotKey"><span><i class="dot" style="background:${kind==='tank'?'var(--blue)':'var(--mint)'}"></i>${title} · ${unit(kind==='well'?'depth':kind==='tank'?'vol':'rate')}</span>
+ <span>${kind==='tank'?'◆ &nbsp; Matched refill':kind==='well'?'Deeper readings plot lower':'Flow during operation'}</span></div>
+ <div class="plot" id="plot" data-kind="${kind}" tabindex="0" role="slider" aria-label="${title}, inspect hourly readings using left and right arrow keys" aria-valuemin="${end-range}" aria-valuemax="${end}" aria-valuenow="${S.last}"></div>
+ <div class="chartFoot"><span>${S.stale?'Final five readings missing':'Hourly samples · '+range+' h'}</span><span>Inspect with pointer or ← →</span></div></div></section>`
+}
+let sampleAt=end;
+function draw(){
+ const el=$('#plot');if(!el)return;
+ const k=el.dataset.kind,well=k==='well',tank=k==='tank',type=well?'depth':tank?'vol':'rate';
+ const width=Math.max(233,el.clientWidth),height=el.clientWidth<=470?184:214,l=50,right=7;
+ const col=tank?'#64c9ff':'#65d7bc',first=end-range,series=S.a.slice(first);
+ const val=s=>base(well?s.depth:tank?s.vol:s.rate,type);
+ const vs=series.map(val);
+ let min=Math.min(...vs),max=Math.max(...vs),step=(max-min||1)/3;
+ let pow=Math.pow(10,Math.floor(Math.log10(step)));step=[1,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*pow).find(x=>x>=step);
+ let lo=Math.max(0,Math.floor(min/step)*step);let hi=lo+4*step;
+ if(!well&&max===hi)hi+=step;
+ const xx=i=>l+(i-first)*(width-l-right)/range,yy=v=>12+(well?v-lo:hi-v)/(hi-lo)*(height-25);
+ const xy=s=>round(xx(s.i),2)+' '+round(yy(val(s)),2);
+ const path=series.map((s,i)=>(i?'L':'M')+xy(s)).join(' ');
+ const grid=Array.from({length:5},(_,i)=>{let v=lo+i*(hi-lo)/4;
+ return `<path stroke="#2c333b" stroke-dasharray="3 3" d="M${l} ${yy(v)}H${width-right}"/><text x="${l-9}" y="${yy(v)+3.5}" text-anchor="end" font-size="10.5" fill="#94a2b5">${fmt(v,Number.isInteger(round(v,3))?0:1)}</text>`}).join('');
+ const points=tank?S.filled.filter(s=>s.i>=first).map(s=>`<path transform="translate(${xy(s)})" d="M0-6 6 0 0 6 -6 0Z" fill="${col}" stroke="#091722" stroke-width="1.5"/>`).join(''):'';
+ let n=width<415?3:5;
+ const axes=Array.from({length:n},(_,j)=>{let i=first+Math.round(range*j/(n-1));return '<span>'+(range===24?pad(hour(i))+':00':i?'Day '+pad(day(i)):'Open')+'</span>'}).join('');
+ el.innerHTML=`<svg style="height:${height}px" viewBox="0 0 ${width} ${height}" aria-hidden="true"><defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${col}" stop-opacity=".24"/><stop offset="1" stop-color="${col}" stop-opacity=".01"/></linearGradient></defs>${grid}
+ <path fill="url(#wash)" d="${path} L${xx(S.last)} ${height-13}H${l}Z"/>
+ <path stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" d="${path}"/>${points}
+ <circle cx="${xx(S.last)}" cy="${yy(val(S.r))}" r="4" fill="${col}" stroke="#14212c" stroke-width="1.4"/>
+ <g id="locator"></g></svg><div class="axis">${axes}</div><div class="tip" hidden></div>`;
+ const point=i=>{sampleAt=clamp(i,first,end);const s=S.a[sampleAt],px=xx(sampleAt),tip=el.querySelector('.tip');
+ const label=s?q(tank?s.vol:well?s.depth:s.rate,type):'No reading';
+ el.setAttribute('aria-valuenow',sampleAt);el.setAttribute('aria-valuetext',stamp(sampleAt)+' · '+label);
+ el.querySelector('#locator').innerHTML=`<path d="M${px} 6V${height-10}" stroke="#8296a8" stroke-dasharray="3 3"/>`+(s?`<circle cx="${px}" cy="${yy(val(s))}" r="4" fill="${col}" stroke="white"/>`:'');
+ tip.hidden=false;tip.innerHTML=stamp(sampleAt)+'<br><b>'+label+'</b>';tip.style.left=clamp(px+(px>width*.55?-tip.offsetWidth-9:9),0,width-tip.offsetWidth)+'px'};
+ el.onpointermove=el.onpointerdown=e=>point(first+Math.round((e.clientX-el.getBoundingClientRect().left-l)/(width-l-right)*range));
+ el.onfocus=()=>point(S.last);el.onblur=el.onpointerleave=()=>{el.querySelector('#locator').replaceChildren();el.querySelector('.tip').hidden=true};
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();point(e.key==='Home'?first:e.key==='End'?end:sampleAt+(e.key==='ArrowRight'?1:-1))}};
+}
+const entry=([i,type,title,body,sym],full)=>`<article class="entry">${glyph(sym==='delivery'?'dispatch':sym,sym==='warn'?'amber':type==='well'?'mint':'')}<div><strong>${title}</strong><small>${stamp(i)} · ${type==='system'?'Radio':names[type]}</small>${full?`<p>${body}</p>`:''}</div></article>`;
+function feed(){
+ const rows=readings(),selection=[];
+ for(const m of rows)if(!selection.some(x=>x[2]===m[2])&&selection.length<4)selection.push(m);
+ return `<section class="panel events"><div class="cardhead"><h2>Latest events</h2>${link('View log','log')}</div><div class="feed">${selection.map(x=>entry(x,false)).join('')}</div><div class="cardfoot">Latest occurrence of each event type</div></section>`
+}
+
+function overview(){
+ return head('Water overview','Day 30 · 23:00  /  One storage tank and one independent well',scene()+btn('30-day CSV','csv','download'))+advice()+`<div class="grid">${hero(true)}${hero(false)}</div>${S.forecast!=null&&S.confidence==='Low'?'<p class="caption" style="margin:10px 2px 0">* Low confidence. Less than a week of readings since the last refill.</p>':''}<div class="grid lower mt">${lineChart(curve)}${feed()}</div>
+ <div class="panel mt"><div class="cardhead"><div><h2>Try a field problem</h2><p class="caption">Change the scenario above, or disconnect the simulated radio and recover the missing readings.</p></div>${btn('Open bench lab','lab','lab')}</div></div>`;
+}
+function tankView(){
+ const prev=S.a[S.last-24].vol,added=sum(S.active.map(x=>x.add)),used=sum(S.active.map(x=>x.use));
+ const health=S.stale?'Forecast paused during radio gap.':mode==='loss'?'Forecast paused during unexplained loss.':S.confidence==='Low'?'* Low confidence. Less than a week has passed since the last fill.':'At least a week has passed since the last fill.';
+ return head('CisternWatch','Tank C1  /  Stored water and reserve planning',scene()+btn('Delivery queue','dispatch','dispatch'))+advice()+`<div class="grid">${hero(true)}
+ ${box('Reserve planner',field('Reserve volume',q(S.reserveVol))+field('Usable above reserve',q(Math.max(0,S.r.vol-S.reserveVol)))+field('Projected time to reserve',howMany(S.forecast))+`<label class="slider">Reserve <input id="reserve" type="range" min="5" max="30" step="5" value="${reserve}"><span class="output" id="pct">${reserve}%</span></label><p>${health} The projection uses recent daily withdrawals. It ends at your reserve level.</p>`)}</div>
+ <div class="grid lower mt">${lineChart('tank')}${box('Water balance · last known 24h',field('Opening volume',q(prev))+field('Inlet register','+ '+q(added))+field('Metered use','− '+q(used))+field('Expected close',q(prev+added-used))+field('Measured close',q(S.r.vol))+field('Unexplained difference',`<span class="${S.residual?'warn':'positive'}">${q(S.residual)}</span>`)+`<p>A difference can reflect timing, calibration or unmetered flow. Check the instruments before diagnosing a leak.</p>`)}</div>
+ <div class="panel mt"><div class="cardhead"><h2>Matched deliveries</h2>${badge(S.filled.length+' recorded')}</div>
+ ${table(['Interval','Before','Inlet','Outlet','After'],[...S.filled].reverse().map(x=>[stamp(x.i),q(S.a[x.i-1].vol),q(x.add),q(x.use),q(x.vol)]))}
+ <div class="cardfoot">A rise above 4% of capacity is a candidate. These synthetic events also have a matching inlet reading and three subsequent samples.</div></div>
+ <div class="grid mt">${box('Measurement path',field('Geometry','Vertical cylinder')+field('Full height',q(8,'depth'))+field('Estimated water height',q(S.level*.08,'depth',2))+field('Air gap to full mark',q((100-S.level)*.08,'depth',2))+`<p>Noncontact ranging estimates the gap above water. A flat surface and constant tank cross-section are assumed here. Try another shape in the bench lab.</p>`)}
+ ${box('Alert bands',field('Advisory at or below',reserve+20+'%')+field('Attention at or below',reserve+10+'%')+field('Urgent at or below',reserve+'%')+field('Last enclosure temperature',q(S.r.temp,'temp'))+`<p>The demo shifts all three bands with the reserve. These are example settings. No alert is sent.</p>`)}</div>`
+}
+function wellView(){
+ const a=S.a,zero=41500,tally=S.r.total,stops=a.filter(x=>x.i>0&&x.i<=S.last-2&&!x.pump&&a[x.i-1].pump&&!a[x.i+1].pump&&!a[x.i+2].pump),stop=stops.at(-1);
+ const cap=S.specific==null?'—':fmt(base(S.r.rate,'rate')/base(S.drawdown,'depth'),2)+' '+unit('rate')+' / '+unit('depth');
+ return head('WellWatch','Well W1  /  Depth, recovery and metered output',scene()+btn('Review totals','report','report'))+advice()+`<div class="grid">${hero(false)}
+ ${box('Pump performance',field('Rested reference',q(S.r.rest,'depth'))+field('Operating depth',q(S.r.depth,'depth'))+field('Pump intake depth',q(intake,'depth'))+field('Output per unit of drawdown',cap)+field('Starts · last known 24h',S.starts)+`<p>Depth increases downward. Drawdown is the change from the simulated rested reference. Compare like-for-like operating periods.</p>`)}</div>
+ <div class="grid lower mt">${lineChart('well')}
+ ${box('Meter check',field('Opening register',q(zero))+field('Last known register',q(zero+tally))+field('Counted pulses',fmt(tally*4))+field('Pulse equivalent',q(tally))+field('Register difference',q(0))+`<p>The example pickup counts four pulses per US gallon. Both numbers come from the same simulator. A field test needs a separate register observation.</p>`+link('Compare pulses in the lab','lab'))}</div>
+ <div class="grid mt">${box('Latest recovery window',`<p class="mb">Water depth below the reference point as the pump rests.</p>`+[-1,0,1,2].map(offset=>field(stamp(stop.i+offset)+(offset===-1?' · pumping':' · resting'),q(a[stop.i+offset].depth,'depth'))).join('')+field('Recovered in three hours',q(a[stop.i-1].depth-a[stop.i+2].depth,'depth')))}
+ ${box('Device record',field('Packet status',S.stale?'Missing 5':'Current in scenario')+field('Last received observation',stamp(S.last))+field('Pumped · last known 24h',q(S.moved))+field('Measurement mode','Absolute + ambient')+`<p>The well instrument uses pressure to estimate water height above a probe. Ambient pressure is removed once. The flow meter and pump state are separate observations.</p>`)}</div>`
+}
+let logPage=0;
+function logView(){
+ const a=readings().filter(x=>filter==='all'||x[1]===filter||filter==='flag'&&x[4]==='warn'),max=Math.max(0,Math.ceil(a.length/10)-1);logPage=clamp(logPage,0,max);
+ return head('Activity log','Hourly events · newest first',scene()+btn('Event CSV','events','download'))+`<div class="panel"><div class="cardhead"><div class="seg">${seg('filter',{all:'All',tank:'Tank',well:'Well',flag:'Review'},filter)}</div><span class="caption">${a.length} events</span></div>
+ <div class="feed">${a.length?a.slice(logPage*10,logPage*10+10).map(x=>entry(x,true)).join(''):'<p class="muted mb">No events match this filter. Try the unexplained loss scenario.</p>'}</div><div class="cardhead">${btn('Newer','prev').replace('<button',logPage===0?'<button disabled':'<button')}<small>Page ${logPage+1} of ${max+1}</small>${btn('Older','next').replace('<button',logPage===max?'<button disabled':'<button')}</div></div>`
+}
+function routeRows(){
+ const ex=[['C2',3200,2310,86],['C3',1800,322,62],['C4',4000,1200,96],['C5',1600,855,71]];
+ let data=ex.map(([id,cap,vol,use])=>({id,vol,use,cap,ttl:Math.max(0,(vol-.1*cap)/use),status:vol<=cap*.2?'Attention':vol<=cap*.3?'Advisory':'Normal',limit:10}));
+ data.push({id:'C1',vol:S.r.vol,use:S.typical,cap:capacity,ttl:S.forecast,status:S.stale?'Stale':mode==='loss'?'Review loss':S.state,limit:reserve});
+ return data.sort((a,b)=>a.ttl==null?-1:b.ttl==null?1:dispatch==='urgency'?(a.ttl??-1)-(b.ttl??-1):dispatch==='volume'?(b.cap-b.vol)-(a.cap-a.vol):a.id.localeCompare(b.id));
+}
+function deliveryView(){
+ const data=routeRows();
+ return head('Delivery queue','Five fictional tanks  /  Planning only',scene()+btn('Route CSV','route','download'))+advice()+`<div class="panel"><div class="cardhead"><h2>Refill planning</h2><select aria-label="Queue order" id="dispatch">${options({urgency:'Time to reserve',volume:'Largest gap first',id:'Tank ID'},dispatch)}</select></div>
+ ${table(['Tank','Fill','Daily use','Reserve','Time left','Room to full','Status'],data.map(x=>[x.id==='C1'?link('C1','tank'):x.id,fmt(x.vol*100/x.cap,1)+'%',q(x.use,'vol',1),x.limit+'%',howMany(x.ttl),x.ttl===null?'—':q(x.cap-x.vol),badge(x.status,x.status!=='Normal')]))}
+ <div class="cardfoot">Time left is measured to the reserve. Unresolved records sort first for review. C1 forecast confidence is ${S.forecast===null?'unavailable':S.confidence.toLowerCase()}. C2–C5 are independent comparison examples with fixed 10% reserves.</div></div>
+ <div class="grid mt">${box('Dispatch handoff','<p>Only C1 follows the selected scenario. Change the C1 reserve in CisternWatch and return here to compare priorities. A gap in data requires a fresh observation.</p>'+link('Plan a reserve','tank'))}
+ ${box('What counts as a delivery?','<p>The level change gives a first estimate. Compare it with the measured inlet and simultaneous usage. A level change alone leaves the source unknown.</p><p>The route export contains anonymous equipment labels. Nothing is dispatched.</p>')}</div>`
+}
+let reviewed=false;
+function reportView(){
+ const a=S.a;
+ const rows=Array.from({length:30},(_,j)=>{const d=30-j,x=a[(d-1)*24],y=a[d*24],span=a.slice((d-1)*24+1,d*24+1);
+ return ['Day '+pad(d),y?q(y.total-x.total):'—',y?round(sum(span.map(s=>s.run))/60,1)+' h':'—',y?q(sum(span.map(s=>s.add))):'—',y?q(sum(span.map(s=>s.use))):'—',y?q(y.vol):'—',y?q(sum(span.map(s=>s.diff))):'Partial']});
+ return head('Reporting review','30 simulated days  /  No filing or transmission',scene()+btn('Hourly CSV','csv','download')+btn('Print','print'))+advice()+`<div class="grid">
+ ${box('Well output',`<div class="metric">${q(S.r.total)}</div>`+field('Complete days',Math.floor(S.last/24)+' / 30')+field('Recorded pump hours',fmt(sum(a.map(s=>s.run))/60,1))+'<p>Independent irrigation circuit. Well output does not enter the tank in this example.</p>')}
+ ${box('Cistern balance',field('Confirmed inflow',q(sum(a.map(s=>s.add))))+field('Metered withdrawals',q(sum(a.map(s=>s.use))))+field('Unexplained change',q(sum(a.map(s=>s.diff))))+field('Last stored volume',q(S.r.vol)))}</div>
+ <div class="panel mt"><div class="cardhead"><div><h2>${reviewed?'Review noted':'Review the sample record'}</h2><p class="caption">${S.stale?'Resolve missing observations before review.':'The review mark is local to this session. Open flags remain visible.'}</p></div>${S.stale?link('Try a replay','lab'):btn(reviewed?'Undo review':'Mark reviewed','review','check')}</div>
+ ${table(['Day','Pumped','Runtime','Inlet','Outlet','Stored','Difference'],rows)}
+ <div class="cardfoot">Totals end at the last confirmed observation. A partial day is withheld from daily totals. Exports label missing hours explicitly.</div></div>`
+}
+
+// Isolated tabletop exercises. The monitoring series stays unchanged.
+let lab={offline:false,clock:0,pending:[],seen:[],bounced:true,air:0,shape:'upright',fraction:50};
+const labTime=n=>pad(Math.floor(n/3600))+':'+pad(Math.floor(n/60)%60)+':'+pad(n%60);
+function labTable(){
+ let ordered=[...lab.seen,...lab.pending].sort((x,y)=>y.id-x.id).slice(0,6);
+ return `<div class="cardhead"><div><h2>Store and forward</h2><p class="caption">Separate bench clock · one sample per 10 seconds</p></div>${badge(lab.offline?'Link paused':'Link available',lab.offline)}</div>
+ <div class="block" style="padding-top:0">
+ <div class="actions">${btn(lab.offline?'Restore & replay':'Pause radio','radio','signal')+btn('Add 3 samples','step','play','primary')+btn('Retry last packet','retry')+btn('Reset','reset','reset')}</div>
+ <div class="field"><span>${lab.pending.length} queued · ${lab.seen.length} received</span><b>Counted ${q(sum(lab.seen.map(m=>m.pulses))/4,'vol',2)}</b></div>
+ <p>Pause the link, add samples and restore it. The receiver keeps the original sample times. Try a duplicate and check that the total stays fixed.</p></div>
+ ${ordered.length?table(['Packet','Observed','Received','Pulses','State'],ordered.map(m=>['B'+pad(m.id),labTime(m.id*10),m.at?labTime(m.at*10):'—',m.pulses,m.at?m.at>m.id?'Replayed':'Received':'Queued'])):'<div class="cardfoot">No packets yet. Add three samples to start.</div>'}`;
+}
+function volumeFromLevel(shape,x){
+ if(shape==='upright')return x;
+ const d=1-2*x;
+ return (Math.acos(d)-d*Math.sqrt(Math.max(0,1-d*d)))/Math.PI;
+}
+function labView(){
+ return head('Bench lab','Isolated experiments with synthetic inputs. The dashboard stays unchanged.',btn('Field guide','guide','guide'))+`<section class="panel">${labTable()}</section>
+ <div class="grid mt">
+ ${box('Contact bounce',`<p>An example contact closes at 0, 6, 14 and 900 milliseconds. A 50 ms lockout counts only the first edge in each group.</p>
+ <div class="code">0 ms  ·  6 ms  ·  14 ms  ·  900 ms</div>
+ ${field('Accepted edges',lab.bounced?'2 of 4':'4 of 4')+field('Volume at 4 pulses per US gallon',q((lab.bounced?2:4)/4,'vol',2))}
+ <div class="mt">${btn(lab.bounced?'Disable lockout':'Enable lockout','bounce')}</div>
+ <p>These timings illustrate the effect of contact chatter. A real setting depends on the meter and its maximum pulse rate.</p>`)}
+ ${box('Pressure compensation',`<p>Vary ambient pressure for a simulated absolute probe. The same shift appears in both measurements.</p>
+ <label class="slider">Air shift<input type="range" id="air" min="-25" max="25" step="1" value="${lab.air}"><span class="output" id="outAir"></span></label>
+ ${field('Absolute probe','<span id="probe"></span>')+field('Ambient','<span id="ambient"></span>')+field('Water pressure','<span id="difference"></span>')}
+ <p>A vented gauge probe already references air pressure. The correction here is for the absolute probe model.</p>`)}
+ ${box('Level to volume',`<select id="shape" aria-label="Tank geometry">${options({upright:'Upright cylinder',side:'Horizontal cylinder'},lab.shape)}</select><label class="slider">Liquid height<input type="range" id="fraction" min="0" max="100" value="${lab.fraction}"><span class="output" id="outFraction"></span></label>
+ ${field('Tank capacity',q(capacity))+field('Estimated volume','<span id="volGuess"></span>')}
+ <p>Try 25% height in both shapes. Horizontal tanks hold less than a quarter of capacity at that height because the bottom curves inward.</p>`)}
+ ${box('A test for the ledger',`<p>Use a synthetic opening reading of 500 US gallons. Record 100 gallons entering and 96.5 gallons leaving during the same interval.</p>
+ <div class="code">500 + 100 − 96.5 = 503.5 US gal</div>
+ <p>The tank gained 3.5 US gallons. If the closing gauge instead showed 501.5, the unexplained difference would be −2 US gallons. A discrepancy is a reason to check the readings.</p>${link('Inspect the hourly record','report')}`)}</div>`
+}
+const chapters=[
+ ['What these two instruments measure','CisternWatch measures a stored supply. WellWatch follows the depth of water in a well, pump operation and metered production. The example well serves a separate irrigation circuit. Adding its output to the tank would count water that never entered it.','Use the scenario selector on Overview. Try an unexplained loss, compare both instruments and open the activity log. The arrow on each instrument opens its detailed view.'],
+ ['CisternWatch · interpret a falling level','A descending water surface can be ordinary demand. In this model the expected closing volume equals opening volume plus metered input minus metered output. Subtract that estimate from the observed close. A negative result can indicate an unmetered withdrawal, sensor drift, a timing mismatch or a leak.','The hourly loss example subtracts 45 extra US gallons in each of five intervals. The meter does not explain those 225 gallons. Check an independent reading and the timing of transfers before assigning a cause.'],
+ ['CisternWatch · calculate days to reserve','The dashboard takes the median withdrawal over up to 14 recent complete 24-hour windows without a refill. It averages that with the median of the seven most recent eligible windows. It divides the water above reserve by that blended rate. The result is time to reserve, separate from time until empty.','A recent fill leaves less evidence for current demand. Confidence stays low for seven days after a fill. An unresolved loss, a missing current reading or zero demand pauses the estimate. A reserve adjustment shifts the alert bands in five-point increments.'],
+ ['WellWatch · interpret drawdown and recovery','A larger depth reading means the water is farther below the reference. Operating depth minus rested depth gives drawdown. Intake depth minus the current water depth gives the remaining water column above the intake. The simulator supplies a rested baseline. A real site needs a valid rest period and measurement.','The ratio of operating flow to drawdown is meaningful only with positive drawdown while pumping. Compare measurements under similar conditions. Recovery readings follow the stop and show how the water surface rises again.'],
+ ['From the sensor to the screen','The proposed chain links a low-power node and radio, a power source, a level sensor, a pulse pickup, pump state sensing, device health, an enclosure and a receiver. For an absolute pressure probe, subtract ambient pressure once. For an ultrasonic tank sensor, convert air gap to depth using a calibrated reference.','The tabletop concept uses a direct radio link and a receiver. A field network would need its own coverage test. A delayed packet retains its observation time and a stable device and sequence identifier. A duplicate contributes no extra volume. Real storage is finite.'],
+ ['What a useful experiment looks like','Start with a prediction, then vary one input. Record the instrument, interval, independent reading, result and uncertainty. Test a normal high-demand interval alongside an unexplained loss. Pause the radio and check that a gap stays unknown until observations arrive.','The synthetic register and pulse counter share a source. Agreement in this example tests arithmetic only. Independent meter readings, calibration, field reliability and installation review remain open work.'],
+ ['About this preview','All identifiers and readings are fictional. The application runs locally in one HTML file. It makes no network requests, reads no location data, sends no alerts and controls no pumps. Reloading resets the simulation. Use a CSV export to keep an example.','The reporting view supports review practice only. It does not certify a meter, establish drinking-water safety, or file paperwork. The worksheets are design studies for discussion with qualified practitioners.']
+];
+function guideView(){
+ return head('Field guide','How to read, question and reproduce a measurement',btn('Open bench lab','lab','lab'))+`<div class="panel">${chapters.map(([title,p1,p2],i)=>`<details ${!i?'open':''}><summary>${title}</summary><p>${p1}</p><p>${p2}</p></details>`).join('')}</div>
+ <div class="grid mt">${box('Contribute an observation','<p>Describe one decision the measurement would change. Include a comparison, a testable prediction and what would count as a failed test. Use synthetic records and a public alias.</p><p><a href="https://github.com/makerscommons/makers-commons/issues/1" target="_blank" rel="noopener noreferrer">Join the public discussion ↗</a></p>')}
+ ${box('Reproduce a result','<p>Open Reports, download the hourly CSV, then compare each tank close with the previous level and the two meter movements. Preserve unknown intervals as blanks.</p>'+link('Open reports','report'))}</div>`
+}
+
+let noteTimer;
+function notify(s){
+ const el=$('#notice');el.textContent=s;el.classList.add('show');clearTimeout(noteTimer);noteTimer=setTimeout(()=>el.classList.remove('show'),3200);
+}
+function exportRows(which){
+ if(which==='route')return [['demo_tank','scenario','status','stored_'+unit('vol'),'capacity_'+unit('vol'),'reserve_pct','forecast_confidence','projected_days_to_reserve','space_'+unit('vol')],...routeRows().map(x=>[x.id,mode,x.status,round(base(x.vol,'vol'),2),round(base(x.cap,'vol'),2),x.limit,x.ttl==null?'Paused':x.id==='C1'?S.confidence:'Example',x.ttl==null?'':round(x.ttl,2),x.ttl==null?'':round(base(x.cap-x.vol,'vol'),2)])];
+ if(which==='events')return [['simulation','hour','time','source','event','details'],...readings().filter(x=>filter==='all'||x[1]===filter||filter==='flag'&&x[4]==='warn').map(x=>[mode,x[0],stamp(x[0]),x[1],x[2],x[3]])];
+ const v=unit('vol'),h=unit('depth');
+ return [['simulation','sample','day','hour','state','tank_'+v,'inlet_'+v,'outlet_'+v,'unexplained_'+v,'well_depth_'+h,'rest_depth_'+h,'flow_'+unit('rate'),'runtime_min','starts','pumped_total_'+v,'reserve_percent'],
+ ...Array.from({length:end+1},(_,i)=>{
+ const x=S.a[i],meta=[mode,i,day(i),hour(i),!i?'opening':x?'observed':'missing'];
+ if(!x)return [...meta,...Array(10).fill(''),reserve];
+ return [...meta,...[x.vol,x.add,x.use,x.diff,x.depth,x.rest,x.rate,x.run,x.starts,x.total].map((n,j)=>j===7||j===8?n:round(base(n,j===4||j===5?'depth':'vol'),3)),reserve]
+ })];
+}
+function save(which){
+ const rows=exportRows(which);
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;
+ a.download='makers-commons-'+(which==='csv'?'hourly':which)+'-'+mode+'-'+(metric?'metric':'us')+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000);notify('CSV prepared · '+(rows.length-1)+' rows');
+}
+function updateLab(){
+ if(view!=='lab')return;
+ $('#outAir').textContent=lab.air+' hPa';$('#probe').textContent=(1175+lab.air)+' hPa';$('#ambient').textContent=(1010+lab.air)+' hPa';$('#difference').textContent='165 hPa';
+ $('#outFraction').textContent=lab.fraction+'%';$('#volGuess').textContent=q(capacity*volumeFromLevel(lab.shape,lab.fraction/100),'vol',1)
+}
+function receive(packet,at=lab.clock){
+ if(lab.seen.some(a=>a.id===packet.id))return false;
+ lab.seen.push({...packet,at});return true;
+}
+function sample(){
+ lab.clock++;
+ const x={id:lab.clock,pulses:[4,3,5,2,1,3][(lab.clock-1)%6]};
+ if(lab.offline)lab.pending.push(x);else receive(x);
+}
+function radio(){
+ lab.offline=!lab.offline;
+ if(!lab.offline){const count=lab.pending.length;lab.pending.forEach(p=>receive(p,lab.clock+0.5));lab.pending=[];notify(count+' delayed samples replayed')}
+}
+function menu(open){
+ document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));
+ if(open)$('#links button[aria-current]').focus();
+}
+function visit(dest){
+ if(!Object.hasOwn(names,dest))dest='overview';
+ menu(false);view=dest;logPage=0;filter='all';render();window.scrollTo(0,0);$('#workspace').focus({preventScroll:true})
+}
+function go(dest){if(location.hash==='#'+dest)visit(dest);else location.hash=dest}
+function render(focus){
+ const nav=(label,keys)=>`<label>${label}</label>`+keys.map(k=>`<button data-go="${k}" ${k===view?'aria-current="page"':''}>${icon(k,17)}${names[k]}</button>`).join('');
+ $('#links').innerHTML=nav('Monitoring',['overview','tank','well','log'])+nav('Operations',['dispatch','report'])+nav('Research',['lab','guide']);
+ $('#menu').innerHTML=icon('menu',20);$('#help').innerHTML=icon('help',18);
+ $('#units').innerHTML=seg('units',{us:'US',metric:'Metric'},metric?'metric':'us');$('#crumb').textContent=names[view];
+ $('#workspace').innerHTML=({overview,tank:tankView,well:wellView,log:logView,dispatch:deliveryView,report:reportView,lab:labView,guide:guideView})[view]();
+ document.title=names[view]+' · WellWatch & CisternWatch · Makers Commons';
+ if(focus)$(focus)?.focus({preventScroll:true});draw();updateLab();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-action],[data-set]');if(!b)return;
+ const {go:dest,action,set,v}=b.dataset;
+ if(dest)return go(dest);
+ if(set){
+   if(set==='units')metric=v==='metric';
+   if(set==='range')range={'24h':24,'7d':168,'30d':720}[v];
+   if(set==='filter'){filter=v;logPage=0}
+   return render(`[data-set="${set}"][data-v="${v}"]`)
+ }
+ if(action==='lab'||action==='guide'||action==='dispatch'||action==='report')return go(action);
+ if(action==='menu'||action==='close')return menu(action==='menu');
+ if(['csv','route','events'].includes(action))return save(action);
+ if(action==='print')return window.print();
+ if(action==='review')reviewed=!reviewed;
+ if(action==='next'||action==='prev'){logPage+=action==='next'?1:-1;window.scrollTo(0,0)}
+ if(action==='radio')radio();
+ if(action==='step')for(let i=0;i<3;i++)sample();
+ if(action==='bounce')lab.bounced=!lab.bounced;
+ if(action==='retry'){if(!lab.seen.length||lab.offline)return notify('A received packet and an open link are required.');if(!receive(lab.seen.at(-1)))return notify('Duplicate ignored. Total unchanged.')}
+ if(action==='reset'){lab.pending=[];lab.seen=[];lab.clock=0;lab.offline=false}
+ render(`[data-action="${action}"]`)
+});
+document.addEventListener('change',e=>{
+ const {id,value}=e.target;
+ if(id==='mode'){mode=value;S=snapshot(mode);logPage=0;reviewed=false}
+ else if(id==='curve')curve=value;
+ else if(id==='reserve'){reserve=Number(value);S=snapshot(mode);reviewed=false}
+ else if(id==='dispatch')dispatch=value;
+ else if(id==='shape'){lab.shape=value;return updateLab()}
+ else return;
+ render('#'+id)
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='reserve')$('#pct').textContent=e.target.value+'%';
+ if(e.target.id==='air'||e.target.id==='fraction'){lab[e.target.id]=Number(e.target.value);updateLab()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')){menu(false);$('#menu').focus()}});
+window.addEventListener('resize',()=>{if(innerWidth>1040)menu(false);draw()});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#workspace')visit(location.hash.slice(1))});
+visit(location.hash.slice(1));
+
+</script>
+</body>
+</html>

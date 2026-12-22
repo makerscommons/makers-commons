@@ -24,6 +24,20 @@ Those two questions connect a seed tray to a vending shelf. They also give growe
 | How might sustained contributions earn future server space? | [Computing commons](COMPUTING-COMMONS.md) |
 | How do I propose my own project and receive credit? | [Contribution guide](CONTRIBUTIONS.md) |
 
+## Try WellWatch and CisternWatch
+
+**[Download the interactive water demo](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.html)** · [View the HTML source](water-systems.html) · [Water ledger exercise](water-ledger-pilot.md)
+
+Save the HTML file and open it in a browser. The demo runs offline with a fictional 30-day record. It controls no equipment and sends no readings.
+
+[![CisternWatch tank level and WellWatch drawdown, with a seven-day storage chart and event history](water-systems.png)](https://github.com/makerscommons/makers-commons/raw/refs/heads/main/water-systems.html)
+
+- Select **Unexplained loss** and open **CisternWatch**. Can you account for the difference between the tank level and the meter readings?
+- Switch to **Rapid cycling** and open **WellWatch**. Compare starts, runtime and recovery with routine operation.
+- In **Bench lab**, pause the radio, add samples and restore the link. Retry the last packet. Check that the original times survive and the same water is counted only once.
+
+The field guide explains the assumptions. The CSV exports let contributors recompute the example. Share an observation, correction or new case in the [discussion](https://github.com/makerscommons/makers-commons/issues/1).
+
 ## Bring a question
 
 - **A vending operator** could explain which terms determine who pays for unsold meals. An invented settlement example would help others check the arithmetic.
